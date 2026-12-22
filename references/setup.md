@@ -14,7 +14,7 @@ Before writing anything, find out what exists:
 
 - `AGENTS.md`: absent, present without the markers, or present with `<!-- BEGIN mini-harness -->` … `<!-- END mini-harness -->`.
 - `AGENTS.md`: does it have a `## Project rules` heading and a `## Verify` heading, as heading lines outside the markers? Text inside the managed block mentions both names and does not count.
-- `CLAUDE.md`: absent, present, or a symlink. If it is a symlink, find its target.
+- `CLAUDE.md`: absent or present. If either it or `AGENTS.md` is a symlink, find the target: do both names resolve to the same file?
 - `brain/index.md`, any pages in `brain/pages/`, and `LESSONS.md`: present or absent.
 - Git: is this a repository, and does it have commits (`git rev-parse --short HEAD`)?
 
@@ -94,7 +94,7 @@ If no file defines any check, write the heading and the comment line only, and t
 Claude Code reads `CLAUDE.md`, not `AGENTS.md`, so `CLAUDE.md` must import it.
 
 - **No `CLAUDE.md`.** Create it with the single line `@AGENTS.md`.
-- **A symlink to `AGENTS.md`.** Leave it alone. It already shows the same content, and an import would make the file import itself.
+- **The same file as `AGENTS.md`,** whichever of the two is the symlink. Add nothing. It already shows the same content, and an import would make the file import itself.
 - **A file that has an `@AGENTS.md` line** (or `@./AGENTS.md`). Change nothing.
 - **Any other file.** Append a blank line and `@AGENTS.md` at the end. Leave the rest untouched.
 
