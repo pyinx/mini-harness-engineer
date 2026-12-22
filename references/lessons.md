@@ -83,13 +83,13 @@ Do not record one-off typos, normal iteration while still exploring, or implemen
    - **The occurrence.** In the matching entry, look for a bullet about this same occurrence: the same source (sha, issue, or session) *and* the same mistake. If there is one, it is recorded: add nothing except a sha or issue the bullet lacks, and tell the user where it is. A shared sha, issue, or session alone proves nothing: one session can hold two different mistakes, and one issue can be reworked twice. Compare what happened, since a mistake recorded from a session may turn up again in a retro under its sha.
 
    For a new occurrence of a known class, by the state of its entry:
-   - **Active lesson.** Add an evidence bullet after the existing ones. If the occurrence's date is not listed yet, add it and raise N. Sharpen the rule's wording only if the new case shows it was too narrow.
+   - **Active lesson, candidate, or not promoted.** Add an evidence bullet after the existing ones. If the occurrence's date is not listed yet, add it and raise N. Sharpen the rule's wording only if the new case shows it was too narrow. A candidate keeps its status line and still waits for the user.
    - **Already a project rule.** The standing rule was broken. Add the evidence under its entry in `## Promoted to project rules`, and tell the user the rule did not hold. Ask whether it should be reworded or retired. A rule the user wrote has no entry yet: add one there, with the rule's exact sentence and the status line `- Written by the user.`
    - **A retired rule.** Add the evidence under its entry, and ask the user whether to restore it. Do not restore it yourself.
 
    Never write a second rule for a class that already has one.
 2. **Otherwise, add a new entry** in the matching section with `Seen 1× (<date of the occurrence>)`.
-3. **Apply the ratchet** (below) if N reached 3.
+3. **Apply the ratchet** (below) if N was raised to 3 or more and the entry is an active lesson or not promoted. A candidate is already proposed: list it in the report again.
 4. **Commit only when the user asks** (SKILL.md § Permissions). Lesson changes go in their own commit. The body states what was actually run, for example `Docs only. Lessons self-check: passed.`, or `Docs only: nothing run.` when that is true. The subject says what happened to the rule:
    - `lessons: <the rule>` for a new lesson;
    - `lessons: seen again: <the rule>` when evidence was added;
@@ -106,7 +106,7 @@ Three sightings show that a mistake repeats. They do not show that the rule writ
 When a lesson is seen on **3 or more separate days**:
 
 1. **Test the rule.** Do the occurrences share one cause, or only a symptom (a flaky environment, an outage)? Is the rule as narrow as the evidence supports? Does it conflict with the Guidelines, another project rule, a brain constraint, or an instruction from the user? Note what you find.
-2. **Mark it.** Add the status line `- Candidate project rule (<YYYY-MM-DD>).` to the entry, above `Seen`.
+2. **Mark it.** Add the status line `- Candidate project rule (<YYYY-MM-DD>).` to the entry, above `Seen`, replacing a not-promoted line if there is one.
 3. **Propose it.** Show the user the rule, a summary of the evidence, and what step 1 found. Ask them to confirm, reword, or reject it. If the user is not there to answer, for example in an unattended retro, leave it as a candidate and list it in the report.
 
 ### Promote, or record a rejection
@@ -116,7 +116,7 @@ When a lesson is seen on **3 or more separate days**:
   2. If the wording changed, update the entry's bold sentence to match.
   3. Replace the status line with `- Promoted <YYYY-MM-DD>, confirmed by the user.`
   4. Move the whole entry, with every evidence bullet, to `## Promoted to project rules`.
-- **Rejected.** Replace the status line with `- Not promoted <YYYY-MM-DD>: <the user's reason>.` The entry stays an active lesson. Propose it again only when it is seen on a new day.
+- **Rejected.** Replace the status line with `- Not promoted <YYYY-MM-DD>: <the user's reason>.` The entry stays in its section. Propose it again only when it is seen on a new day.
 
 ### Reword or retire a project rule
 
@@ -124,6 +124,7 @@ Do this when a project rule proves wrong, too broad, or obsolete, and the user a
 
 - **Reword.** Replace its line in `## Project rules` and the entry's bold sentence. Add `- Reworded <YYYY-MM-DD>: <reason>.` to the entry.
 - **Retire.** Remove its line from `## Project rules`. Add `- Retired <YYYY-MM-DD>: <reason>.` to the entry, and keep the entry and all its evidence under `## Promoted to project rules`.
+- **A rule the user wrote that has no entry.** Change or remove only its line in `## Project rules`. Do not create an entry for it.
 
 Promotion moves standing rules out of the sections read before each change, and the entries keep the history behind every rule, including the retired ones.
 
@@ -131,7 +132,7 @@ Promotion moves standing rules out of the sections read before each change, and 
 
 Run this when the user asks for a retro: a review of recent commits for lessons. A code review of a change is not a retro. Each pass covers the commits after the watermark.
 
-1. **Check the watermark.** A retro needs git; without it, say so and stop. If the watermark is `none`, review the whole log. Otherwise confirm that `git cat-file -e <sha>^{commit}` and `git merge-base --is-ancestor <sha> HEAD` both succeed. If either fails (a shallow clone, rewritten history, a wrong sha), stop: report it, ask the user for a starting point, and leave the watermark as it is. Then list the commits: `git log --reverse <watermark>..HEAD`.
+1. **Check the history and the watermark.** A retro needs git; without it, say so and stop. If `git rev-parse --is-shallow-repository` prints `true`, stop whatever the watermark is: commits may be missing even when the watermark resolves. Ask the user to fetch the full history (`git fetch --unshallow`), and leave the watermark as it is. If the watermark is `none`, review the whole log. Otherwise confirm that `git cat-file -e <sha>^{commit}` and `git merge-base --is-ancestor <sha> HEAD` both succeed. If either fails (rewritten history, a wrong sha), stop: report it, ask the user for a starting point, and leave the watermark as it is. Then list the commits: `git log --reverse <watermark>..HEAD`.
 2. Look for the signs of a lesson:
    - a commit that fixes or reverts an earlier one (subjects with "fix", "revert", "again", "follow-up"; or the same files touched again within days)
    - a reopened issue

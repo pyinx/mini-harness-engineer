@@ -150,7 +150,7 @@ Use this to activate a `draft` page once its question is settled, or to restore 
 
 Run all six checks when asked to `check`; that run reads every page. Before committing a change under `brain/`, run checks 1–5 only. It needs only `ls`, `grep`, and `git`, not a script.
 
-Checks 4 and 5 look at the change being checked. Before a commit, that is `git diff HEAD -- brain/`; new pages are untracked, so also list them with `git status --short brain/`. For a change already committed, use `git show <commit> -- brain/`.
+Checks 4 and 5 look at the change being checked. Before a commit, that is `git diff HEAD -- brain/`; new pages are untracked, so also list them with `git status --short -uall brain/`. In a repository with no commits, `git diff HEAD` fails and every page is new: read each page in `brain/pages/` instead. For a change already committed, use `git show <commit> -- brain/`.
 
 1. **Index matches pages.** Every file in `brain/pages/` has exactly one index line, every index line has a file, and the lines are sorted by id. Each line's title, category, and status equal the page's frontmatter: compare the index with `grep -E '^(id|title|category|status):' brain/pages/*.md`. When they differ, the page is right and the index line is corrected.
 2. **Ids match filenames.** For each page, the `id:` field equals its filename.
